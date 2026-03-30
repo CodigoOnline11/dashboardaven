@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aven Marketing | Leads</title>
+  <meta name="description" content="Gestao de leads do dashboard interno da Aven Marketing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="leads">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__mark">AV</div>
+        <div>
+          <p class="brand__title">Aven Marketing</p>
+          <p class="brand__subtitle">dashboard operacional</p>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Navega&ccedil;&atilde;o principal">
+        <a class="nav-link" href="index.html" data-nav="overview">Vis&atilde;o geral</a>
+        <a class="nav-link" href="leads.html" data-nav="leads">Leads</a>
+        <a class="nav-link" href="produtos.html" data-nav="products">Produtos</a>
+        <a class="nav-link" href="orcamentos.html" data-nav="quotes">Or&ccedil;amentos</a>
+        <a class="nav-link" href="financeiro.html" data-nav="finance">Financeiro</a>
+      </nav>
+
+      <section class="sidebar__callout">
+        <p class="eyebrow">Pipeline comercial</p>
+        <h2>Organize o funil com clareza</h2>
+        <p>Busque oportunidades, altere status e mantenha o time comercial alinhado no mesmo fluxo.</p>
+      </section>
+    </aside>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <div class="topbar__copy">
+          <p class="eyebrow">CRM comercial</p>
+          <h1>Gestao de leads</h1>
+          <p>Acompanhe origem, valor potencial e andamento de cada oportunidade da agencia.</p>
+        </div>
+
+        <div class="topbar__actions">
+          <div class="pill">funil centralizado</div>
+          <div class="pill" id="sync-pill">Modo local</div>
+          <div class="pill pill--primary" id="clock-pill">Atualizando...</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="toolbar">
+          <label class="field field--search">
+            <span>Buscar lead</span>
+            <input id="lead-search" type="search" placeholder="Nome, empresa, servico ou origem">
+          </label>
+
+          <div class="filter-row" id="lead-filters" aria-label="Filtros de lead">
+            <button class="chip is-active" type="button" data-lead-filter="all">Todos</button>
+            <button class="button button--primary" type="button" data-open-lead-modal>Novo lead</button>
+            <button class="chip" type="button" data-lead-filter="sent">Enviado</button>
+            <button class="chip" type="button" data-lead-filter="silent">Sem resposta</button>
+            <button class="chip" type="button" data-lead-filter="qualified">Qualificado</button>
+            <button class="chip" type="button" data-lead-filter="negotiation">Em negociacao</button>
+            <button class="chip" type="button" data-lead-filter="converted">Convertido</button>
+          </div>
+        </section>
+
+        <section class="metric-grid" id="lead-metrics"></section>
+
+        <section class="lead-workspace">
+          <article class="card card--wide">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Pipeline</p>
+                <h3>Oportunidades cadastradas</h3>
+              </div>
+              <span class="section-note" id="lead-count-note"></span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Lead</th>
+                    <th>Origem</th>
+                    <th>Servico</th>
+                    <th>Entrada</th>
+                    <th>Potencial</th>
+                    <th>Status</th>
+                    <th>Acoes</th>
+                  </tr>
+                </thead>
+                <tbody id="lead-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card lead-strategy-card" id="lead-strategy-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Planejamento com IA</p>
+                <h3>Ideias de marketing</h3>
+              </div>
+              <span class="section-note" id="lead-ai-status">selecione um lead</span>
+            </div>
+
+            <div class="lead-strategy-summary" id="lead-strategy-summary"></div>
+
+            <form class="lead-strategy-form" id="lead-strategy-form">
+              <label class="field">
+                <span>Canais que ele ja usa</span>
+                <textarea name="currentChannels" rows="3" placeholder="Ex.: Instagram organico, Google Ads, indicacao, outbound..."></textarea>
+              </label>
+
+              <label class="field">
+                <span>O que ele ja trabalha hoje</span>
+                <textarea name="currentActions" rows="4" placeholder="Ex.: campanhas de trafego, social media, landing page, CRM, automacao..."></textarea>
+              </label>
+
+              <label class="field">
+                <span>Ofertas ou servicos atuais</span>
+                <textarea name="currentOffers" rows="3" placeholder="Ex.: consultas, planos mensais, lancamentos, ticket medio, mix de servicos..."></textarea>
+              </label>
+
+              <label class="field">
+                <span>Objetivo principal</span>
+                <textarea name="mainGoal" rows="3" placeholder="Ex.: gerar mais leads qualificados, aumentar agendamentos, vender ticket alto..."></textarea>
+              </label>
+
+              <label class="field">
+                <span>Observacoes para a IA</span>
+                <textarea name="notes" rows="4" placeholder="Contexto do negocio, publico, sazonalidade, diferenciais, gargalos, restricoes..."></textarea>
+              </label>
+
+              <div class="form-actions lead-strategy-form__actions">
+                <button class="button button--ghost" type="submit">Salvar contexto</button>
+                <button class="button button--primary" type="button" data-generate-lead-ideas>Gerar plano com IA</button>
+              </div>
+            </form>
+
+            <div class="lead-ai-output" id="lead-ai-output"></div>
+          </article>
+        </section>
+
+        <article class="card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Quadro</p>
+              <h3>Resumo por etapa</h3>
+            </div>
+            <span class="section-note">leitura rapida do funil</span>
+          </div>
+          <div class="stack" id="lead-board"></div>
+        </article>
+      </main>
+
+      <footer class="footer">
+        <p>Cadastre, mova e analise oportunidades em um unico fluxo compartilhado com o restante do dashboard.</p>
+        <p>&copy; <span id="footer-year"></span> Aven Marketing.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="lead-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Cadastro rapido</p>
+          <h2 id="lead-modal-title">Adicionar novo lead</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="Fechar">Fechar</button>
+      </div>
+
+      <form class="form-grid" id="lead-form">
+        <label class="field">
+          <span>Nome</span>
+          <input name="name" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>Empresa</span>
+          <input name="company" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>E-mail</span>
+          <input name="email" type="email" required>
+        </label>
+
+        <label class="field">
+          <span>Telefone</span>
+          <input name="phone" type="tel" placeholder="11987654321">
+        </label>
+
+        <label class="field">
+          <span>Origem</span>
+          <input name="source" type="text" placeholder="LinkedIn, Indicacao, Meta Ads..." required>
+        </label>
+
+        <label class="field">
+          <span>Servico de interesse</span>
+          <input name="service" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>Status inicial</span>
+          <select name="status">
+            <option value="sent">Enviado</option>
+            <option value="silent">Sem resposta</option>
+            <option value="qualified">Qualificado</option>
+            <option value="negotiation">Em negociacao</option>
+            <option value="converted">Convertido</option>
+          </select>
+        </label>
+
+        <label class="field field--full">
+          <span>Potencial de fechamento (R$)</span>
+          <input name="pipeline" type="number" min="0" step="100" placeholder="15000">
+        </label>
+
+        <div class="form-actions field--full">
+          <button class="button button--ghost" type="button" data-close-modal>Cancelar</button>
+          <button class="button button--primary" type="submit">Salvar lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navega&ccedil;&atilde;o mobile">
+    <a class="mobile-link" href="index.html" data-nav="overview">Geral</a>
+    <a class="mobile-link" href="leads.html" data-nav="leads">Leads</a>
+    <a class="mobile-link" href="produtos.html" data-nav="products">Produtos</a>
+    <a class="mobile-link" href="orcamentos.html" data-nav="quotes">Or&ccedil;am.</a>
+    <a class="mobile-link" href="financeiro.html" data-nav="finance">Financeiro</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="ai-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

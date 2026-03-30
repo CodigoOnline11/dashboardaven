@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aven Marketing | Financeiro</title>
+  <meta name="description" content="Saude financeira do dashboard interno da Aven Marketing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="finance">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__mark">AV</div>
+        <div>
+          <p class="brand__title">Aven Marketing</p>
+          <p class="brand__subtitle">dashboard operacional</p>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Navega&ccedil;&atilde;o principal">
+        <a class="nav-link" href="index.html" data-nav="overview">Vis&atilde;o geral</a>
+        <a class="nav-link" href="leads.html" data-nav="leads">Leads</a>
+        <a class="nav-link" href="produtos.html" data-nav="products">Produtos</a>
+        <a class="nav-link" href="orcamentos.html" data-nav="quotes">Or&ccedil;amentos</a>
+        <a class="nav-link" href="financeiro.html" data-nav="finance">Financeiro</a>
+      </nav>
+
+      <section class="sidebar__callout">
+        <p class="eyebrow">Saude financeira</p>
+        <h2>Clareza sobre entradas e saidas</h2>
+        <p>Acompanhe saldo projetado, vencimentos proximos e movimentos que exigem atencao imediata.</p>
+      </section>
+    </aside>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <div class="topbar__copy">
+          <p class="eyebrow">Operacao financeira</p>
+          <h1>Fluxo de caixa</h1>
+          <p>Receitas, despesas e agenda financeira reunidas em uma tela objetiva para decisao rapida.</p>
+        </div>
+
+        <div class="topbar__actions">
+          <div class="pill">caixa monitorado</div>
+          <div class="pill" id="sync-pill">Modo local</div>
+          <div class="pill pill--primary" id="clock-pill">Atualizando...</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="page-intro">
+          <div>
+            <p class="eyebrow">Controle financeiro</p>
+            <h2>Projecao mensal e agenda operacional.</h2>
+            <p>Filtre por tipo de lancamento, acompanhe alertas e veja o saldo previsto dos proximos meses.</p>
+          </div>
+          <div class="hero-card__actions">
+            <a class="button button--ghost" href="orcamentos.html">Ver orcamentos</a>
+            <button class="button button--primary" type="button" data-open-finance-modal>Novo lancamento</button>
+          </div>
+        </section>
+
+        <section class="toolbar">
+          <label class="field field--search">
+            <span>Buscar lancamento</span>
+            <input id="finance-search" type="search" placeholder="Descricao, categoria ou cliente">
+          </label>
+
+          <div class="filter-row" id="finance-filters" aria-label="Filtros financeiros">
+            <button class="chip is-active" type="button" data-finance-filter="all">Tudo</button>
+            <button class="chip" type="button" data-finance-filter="in">Entradas</button>
+            <button class="chip" type="button" data-finance-filter="out">Saidas</button>
+          </div>
+        </section>
+
+        <section class="metric-grid" id="finance-metrics"></section>
+
+        <section class="two-column">
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Projecao</p>
+                <h3>Saldo por mes</h3>
+              </div>
+              <span class="section-note">entradas menos saidas</span>
+            </div>
+            <div id="finance-chart"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Radar</p>
+                <h3>Pontos de atencao</h3>
+              </div>
+              <span class="section-note">pagamentos e recebimentos proximos</span>
+            </div>
+            <div class="stack" id="finance-radar"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Agenda</p>
+              <h3>Lancamentos financeiros</h3>
+            </div>
+            <span class="section-note" id="finance-count-note"></span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Descricao</th>
+                  <th>Categoria</th>
+                  <th>Vencimento</th>
+                  <th>Tipo</th>
+                  <th>Status</th>
+                  <th>Valor</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="finance-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Entradas e saidas registradas aqui alimentam o overview e a visao de caixa em tempo real.</p>
+        <p>&copy; <span id="footer-year"></span> Aven Marketing.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="finance-modal" hidden>
+    <div class="modal__backdrop" data-close-finance-modal></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="finance-modal-title">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Fluxo de caixa</p>
+          <h2 id="finance-modal-title">Novo lancamento</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-finance-modal aria-label="Fechar">Fechar</button>
+      </div>
+
+      <form class="form-grid" id="finance-form">
+        <input name="id" type="hidden">
+
+        <label class="field field--full">
+          <span>Descricao</span>
+          <input name="description" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>Categoria</span>
+          <input name="category" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>Cliente / centro de custo</span>
+          <input name="client" type="text" placeholder="Cliente, interno, fornecedor...">
+        </label>
+
+        <label class="field">
+          <span>Vencimento</span>
+          <input name="dueDate" type="date" required>
+        </label>
+
+        <label class="field">
+          <span>Valor (R$)</span>
+          <input name="amount" type="number" min="0" step="100" required>
+        </label>
+
+        <label class="field">
+          <span>Tipo</span>
+          <select name="type">
+            <option value="in">Entrada</option>
+            <option value="out">Saida</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <select name="status">
+            <option value="scheduled">Agendado</option>
+            <option value="confirmed">Confirmado</option>
+            <option value="pending">Pendente</option>
+            <option value="urgent">Urgente</option>
+          </select>
+        </label>
+
+        <div class="form-actions field--full">
+          <button class="button button--ghost" type="button" data-close-finance-modal>Cancelar</button>
+          <button class="button button--primary" type="submit">Salvar lancamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navega&ccedil;&atilde;o mobile">
+    <a class="mobile-link" href="index.html" data-nav="overview">Geral</a>
+    <a class="mobile-link" href="leads.html" data-nav="leads">Leads</a>
+    <a class="mobile-link" href="produtos.html" data-nav="products">Produtos</a>
+    <a class="mobile-link" href="orcamentos.html" data-nav="quotes">Or&ccedil;am.</a>
+    <a class="mobile-link" href="financeiro.html" data-nav="finance">Financeiro</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="ai-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aven Marketing | Vis&atilde;o Geral</title>
+  <meta name="description" content="Dashboard interno da Aven Marketing com vis&atilde;o geral da opera&ccedil;&atilde;o.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="overview">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__mark">AV</div>
+        <div>
+          <p class="brand__title">Aven Marketing</p>
+          <p class="brand__subtitle">dashboard operacional</p>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Navega&ccedil;&atilde;o principal">
+        <a class="nav-link" href="index.html" data-nav="overview">Vis&atilde;o geral</a>
+        <a class="nav-link" href="leads.html" data-nav="leads">Leads</a>
+        <a class="nav-link" href="produtos.html" data-nav="products">Produtos</a>
+        <a class="nav-link" href="orcamentos.html" data-nav="quotes">Or&ccedil;amentos</a>
+        <a class="nav-link" href="financeiro.html" data-nav="finance">Financeiro</a>
+      </nav>
+
+      <section class="sidebar__callout">
+        <p class="eyebrow">Painel inicial</p>
+        <h2>Comece com uma base limpa</h2>
+        <p>Cadastre leads, servicos, orcamentos e lancamentos no seu ritmo. O dashboard passa a refletir a operacao real assim que voce alimentar os modulos.</p>
+      </section>
+    </aside>
+
+    <div class="content-shell">
+      <header class="topbar">
+        <div class="topbar__copy">
+          <p class="eyebrow">Painel operacional</p>
+          <h1>Vis&atilde;o geral</h1>
+          <p>Leitura r&aacute;pida do comercial, do financeiro e dos pr&oacute;ximos passos da sua opera&ccedil;&atilde;o.</p>
+        </div>
+
+        <div class="topbar__actions">
+          <div class="pill">Base pronta para uso</div>
+          <div class="pill" id="sync-pill">Modo local</div>
+          <div class="pill pill--primary" id="clock-pill">Atualizando...</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <section class="metric-grid" id="overview-metrics"></section>
+
+        <section class="two-column">
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Performance</p>
+                <h3>Receita e gera&ccedil;&atilde;o de leads</h3>
+              </div>
+              <span class="section-note">ultimos 6 meses</span>
+            </div>
+            <div id="overview-chart"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Funil</p>
+                <h3>Distribui&ccedil;&atilde;o dos leads</h3>
+              </div>
+              <span class="section-note" id="overview-funnel-note"></span>
+            </div>
+            <div id="overview-funnel"></div>
+          </article>
+        </section>
+
+        <section class="two-column two-column--balanced">
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Primeiro uso</p>
+                <h3>Comece por aqui</h3>
+              </div>
+              <span class="section-note">fluxo recomendado</span>
+            </div>
+            <div class="stack" id="overview-tasks"></div>
+          </article>
+
+          <article class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Sistema</p>
+                <h3>Status dos modulos</h3>
+              </div>
+              <span class="section-note">leitura em tempo real</span>
+            </div>
+            <div class="module-grid" id="overview-modules"></div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Dashboard operacional pronto para uso interno, com base conectada entre leads, produtos, orcamentos e financeiro.</p>
+        <p>&copy; <span id="footer-year"></span> Aven Marketing.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="lead-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+      <div class="modal__head">
+        <div>
+          <p class="eyebrow">Cadastro rapido</p>
+          <h2 id="lead-modal-title">Adicionar novo lead</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="Fechar">Fechar</button>
+      </div>
+
+      <form class="form-grid" id="lead-form">
+        <label class="field">
+          <span>Nome</span>
+          <input name="name" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>Empresa</span>
+          <input name="company" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>E-mail</span>
+          <input name="email" type="email" required>
+        </label>
+
+        <label class="field">
+          <span>Telefone</span>
+          <input name="phone" type="tel" placeholder="11987654321">
+        </label>
+
+        <label class="field">
+          <span>Origem</span>
+          <input name="source" type="text" placeholder="LinkedIn, Indicacao, Meta Ads..." required>
+        </label>
+
+        <label class="field">
+          <span>Servico de interesse</span>
+          <input name="service" type="text" required>
+        </label>
+
+        <label class="field">
+          <span>Status inicial</span>
+          <select name="status">
+            <option value="sent">Enviado</option>
+            <option value="silent">Sem resposta</option>
+            <option value="qualified">Qualificado</option>
+            <option value="negotiation">Em negociacao</option>
+            <option value="converted">Convertido</option>
+          </select>
+        </label>
+
+        <label class="field field--full">
+          <span>Potencial de fechamento (R$)</span>
+          <input name="pipeline" type="number" min="0" step="100" placeholder="15000">
+        </label>
+
+        <div class="form-actions field--full">
+          <button class="button button--ghost" type="button" data-close-modal>Cancelar</button>
+          <button class="button button--primary" type="submit">Salvar lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navega&ccedil;&atilde;o mobile">
+    <a class="mobile-link" href="index.html" data-nav="overview">Geral</a>
+    <a class="mobile-link" href="leads.html" data-nav="leads">Leads</a>
+    <a class="mobile-link" href="produtos.html" data-nav="products">Produtos</a>
+    <a class="mobile-link" href="orcamentos.html" data-nav="quotes">Or&ccedil;am.</a>
+    <a class="mobile-link" href="financeiro.html" data-nav="finance">Financeiro</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="ai-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
